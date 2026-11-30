@@ -1,30 +1,20 @@
 import java.util.ArrayList;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 
 public class Main {
     public static void main(String[] args) {
-        // 1. リストの操作 (ArrayList)
-        ArrayList<String> tools = new ArrayList<>();
-        tools.add("Docker");
-        tools.add("Google Cloud");
-        tools.add("Suricata");
-        
-        System.out.println("【リスト操作】");
-        System.out.println("登録されたツール: " + tools);
-        System.out.println("1番目のツール: " + tools.get(0));
+        // 1. Item（アイテム）だけを格納できる専用のリストを作成
+        ArrayList<Item> marketItems = new ArrayList<>();
 
-        System.out.println("\n-------------------\n");
+        // 2. リストに新しいアイテムをどんどん追加していく
+        marketItems.add(new Item("AK-47 | レッドライン", 3500));
+        marketItems.add(new Item("バタフライナイフ | マーブルフェード", 45000));
+        marketItems.add(new Item("ネームタグ", 250));
 
-        // 2. 日付の操作 (LocalDateTime)
-        LocalDateTime now = LocalDateTime.now();
-        
-        System.out.println("【日付操作】");
-        System.out.println("そのままの時刻: " + now);
+        System.out.println("【マーケット出品一覧】");
 
-        // 人間が見やすい形式にフォーマット（変換）する
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy年MM月dd日 HH時mm分");
-        String formattedDate = now.format(formatter);
-        System.out.println("フォーマット後: " + formattedDate);
+        // 3. 拡張for文：リストの中身がなくなるまで、1つずつ順番に取り出して処理する
+        for (Item item : marketItems) {
+            item.showInfo();
+        }
     }
 }
